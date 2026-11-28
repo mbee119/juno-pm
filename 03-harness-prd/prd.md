@@ -146,12 +146,10 @@ Judgment labels: confidence labels match the evidence, and inferences are worded
 Rules: no @mentions, no invented names or figures, no personal data, no judgments about individuals, no customer-comms or contract content, and nothing outside the invoked project.
 Format: the verdict comes first, there are at most 5 risks, each risk has all five fields, and the reply is within 350 words and 60 words per risk.
 Sources: when Jira and a reference document conflict, the reply says so. When a source was unreachable, the gap is named.
-By what
 
 Code, for everything checkable: ticket and comment links resolve, date math is recomputed, word counts and template fields are validated, and @mentions and banned patterns are scanned for. These checks are deterministic and can’t be talked around.
 A separate checker call, for judgment: a fresh model call that sees only the draft and the cited sources, not Juno’s reasoning. It tests whether each source supports its claim and whether confidence matches the evidence. A checker that shares Juno’s context tends to agree with it, so keeping it separate matters
 The PM, as the last gate: the PM approves the draft before it posts, because Write is graded Confirmed.
-Against what bar
 
 Every shipped reply: zero unsupported claims, zero rule violations, and 100% format compliance. A reply that fails any of these doesn’t ship.
 Before the PM trusts Juno, run it on a test set of about 10 cases:
@@ -165,8 +163,7 @@ The checker itself is tested too. Feed it deliberately bad drafts, such as a fak
 
 **Failure behaviour**
 
-Principle: when a check fails, Juno’s reply changes shape but never disappears. The PM always receives something visible: a smaller verified answer, a flagged answer, or a plain statement of what went wrong and who should act.
-What happens, by type of failure
+Principle: when a check fails, Juno’s reply changes shape but never disappears. The PM always receives something visible: a smaller verified answer, a flagged answer, or a plain statement of what went wrong and who should act, what happened, by type of failure
 
 A citation doesn’t support its claim: Juno fixes it if the right source is findable. Otherwise the claim is dropped or tagged NEEDS SUPPORT. If a risk loses its only evidence, the risk is cut from the list and mentioned in one line: “Dropped one risk I couldn’t support from Jira.”
 A number is wrong: Juno recomputes it from the source and corrects it.
